@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <div id="users"></div>
+
+    <div>
+        <button id="logout" type="submit">Logout</button>
+    </div>
+
+    <script src="helper.js"></script>
+    <script src="logout.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            async function LoadUser() {
+                try {
+                    const res = await fetch('http://127.0.0.1:8000/getallusers/', {
+                        credentials: "include"
+                    });
+
+                    if (!res.ok) {
+                        alert("Failed to fetch Users");
+                        return;
+                    }
+
+                    const data = await res.json();
+                    let html = "";
+                    data.forEach(user => {
+                        html += `<p style="cursor:pointer; color:blue;" onclick="createroom(${user.id})">${user.username}</p>`;
+                    });
+
+                    document.getElementById('users').innerHTML = html;
+                } catch (error) {
+                    console.error("Error loading users:", error);
+                }
+            }
+
+            LoadUser();
+        });
+
+        // ✅ Move this outside to make it globally accessible
+        async function createroom(UserId) {
+            const csrftoken = getCookie('csrftoken');
+            const res = await fetch('http://127.0.0.1:8000/createprivateroom/', {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrftoken
+                },
+                body: JSON.stringify({
+                    "user_id": UserId
+                })
+            });
+
+            const data = await res.json();
+
+            // ❌ Incorrect: localStorage.setItem takes key and value
+            // ✅ Correct:
+            window.localStorage.setItem("room_id", data.room.id);
+
+            window.location.href = 'message.html';
+        }
+    </script>
+</body>
+</html>

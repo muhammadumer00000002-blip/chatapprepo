@@ -1,0 +1,248 @@
+/* body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #00f, 0 0 25px #f00;
+  animation: neonPulse 3s infinite alternate;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 10px 15px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  width: 180px;
+  background-color: #111;
+  color: #fff;
+  outline: none;
+  box-shadow: 0 0 10px #0ff, 0 0 15px #f00;
+  transition: 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  box-shadow: 0 0 15px #00f, 0 0 25px #f00;
+}
+
+button {
+  padding: 10px 20px;
+  background: linear-gradient(45deg, #00f, #f00);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00f, 0 0 30px #f00;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #0ff, #f0f);
+  box-shadow: 0 0 25px #0ff, 0 0 45px #f00;
+}
+
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 10px #00f, 0 0 20px #f00;
+  }
+  100% {
+    box-shadow: 0 0 25px #f00, 0 0 35px #0ff;
+  }
+} */
+
+
+/* second wala */
+
+/* 
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #00f, 0 0 25px #f00;
+  animation: neonPulse 3s infinite alternate;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 12px 15px;
+  font-size: 15px;
+  border: none;
+  border-radius: 5px;
+  width: 300px;
+  background-color: #111;
+  color: #fff;
+  outline: none;
+  box-shadow: 0 0 10px #0ff, 0 0 15px #f00;
+  transition: 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  box-shadow: 0 0 15px #00f, 0 0 25px #f00;
+}
+
+button {
+  padding: 12px;
+  background: linear-gradient(45deg, #00f, #f00);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00f, 0 0 30px #f00;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #0ff, #f0f);
+  box-shadow: 0 0 25px #0ff, 0 0 45px #f00;
+}
+
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 10px #00f, 0 0 20px #f00;
+  }
+  100% {
+    box-shadow: 0 0 25px #f00, 0 0 35px #0ff;
+  }
+} */
+
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: #000;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 🔥 Neon Box around the form */
+#signupform {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 40px;
+  border-radius: 20px;
+  z-index: 1;
+  width: 320px;
+}
+
+/* Outer animated neon glow */
+#signupform::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from 0deg,
+    #0ff,
+    #00f,
+    #f00,
+    #f0f,
+    #0ff
+  );
+  border-radius: 20px;
+  filter: drop-shadow(0 15px 50px #000);
+  animation: rotating 4s linear infinite;
+  z-index: -2;
+}
+
+/* Inner background layer */
+#signupform::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #2d2d39;
+  border-radius: 15px;
+  border: 8px solid #25252b;
+  z-index: -1;
+}
+
+/* Inputs */
+#signupform input {
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #111;
+  color: #fff;
+  box-shadow: 0 0 10px #0ff, 0 0 20px #f00;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Focus effect */
+#signupform input:focus {
+  box-shadow: 0 0 20px #0ff, 0 0 30px #f00;
+}
+
+/* Button */
+#signupform button {
+  padding: 12px;
+  background: linear-gradient(45deg, #00f, #f00);
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00f, 0 0 30px #f00;
+  transition: 0.3s;
+}
+
+/* Button hover */
+#signupform button:hover {
+  background: linear-gradient(45deg, #0ff, #f0f);
+  box-shadow: 0 0 25px #0ff, 0 0 45px #f00;
+}
+
+/* Animation keyframes */
+@keyframes rotating {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
